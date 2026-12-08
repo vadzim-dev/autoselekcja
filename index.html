@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Autoselekcja WaDor - podbór i sprawdzenie auta w Warszawie</title>
+<meta name="description" content="Podbór auta pod klucz, sprawdzenie przed zakupem w Polsce i UE, rejestracja bez Twojej obecności, wymiana prawa jazdy. Warszawa, 5.0 w Google.">
+<meta name="theme-color" content="#111418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f4f6;
+  --card:#ffffff;
+  --ink:#111418;
+  --ink-2:#1b2027;
+  --mute:#5e6672;
+  --rule:#e0e3e8;
+  --or:#ff6a13;
+  --or-2:#ec5a05;
+  --ok:#22c55e;
+  --wa:#1fa855;
+  --r:16px;
+  --head:"Exo 2",system-ui,sans-serif;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
+h1,h2{font-family:var(--head);font-weight:800;letter-spacing:-.01em}
+h3{font-weight:700;letter-spacing:-.01em}
+p,blockquote,summary{text-wrap:pretty}
+h2{font-size:clamp(28px,4vw,42px)}
+.head{text-align:center;max-width:720px;margin:0 auto}
+.head p{color:var(--mute);margin:14px auto 0;max-width:58ch}
+section{padding:clamp(64px,9vw,104px) 0}
+
+.top{position:sticky;top:0;z-index:40;background:rgba(243,244,246,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.on{border-color:var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:800;font-size:19px;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;color:var(--or);font-style:normal;font-size:15px}
+.logo small{font-family:var(--font);font-weight:600;font-size:13px;color:var(--mute)}
+.nav{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--mute);position:relative;padding:4px 0;transition:color .15s}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--or);transition:right .2s}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{right:0}
+.langs{display:flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;flex:none;background:#fff}
+.langs button{border:0;background:none;padding:6px 9px;font-size:13px;font-weight:700;cursor:pointer;color:var(--mute)}
+.langs button:hover{color:var(--ink)}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tcall{flex:none;text-decoration:none;font-weight:700;font-size:15px;background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;white-space:nowrap;transition:background .15s}
+.tcall:hover{background:var(--or)}
+@media (max-width:920px){.nav{display:none}.langs{margin-left:auto}}
+@media (max-width:560px){.tcall{display:none}.logo small{display:none}}
+@media (max-width:400px){.top .wrap{gap:10px}.logo{font-size:16px;gap:7px}.logo i{width:26px;height:26px;font-size:13px}.langs button{padding:6px 7px;font-size:12px}}
+
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero .wrap>div{min-width:0}
+.hero h1{white-space:nowrap;line-height:.98;font-size:56px}
+.hero h1 .ln{display:block;width:max-content;max-width:100%}
+.hero h1 .ln + .ln{color:var(--or)}
+.hero .sub{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:48ch;margin:22px 0 26px}
+.ticks{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15.5px;line-height:1.35}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;border-radius:6px;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10.5 3.2 3L15 6.5' fill='none' stroke='%23ff6a13' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:1px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s,color .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:none}
+.b-or{background:var(--or);color:#fff}
+.b-or:hover{background:var(--or-2)}
+.b-dark{background:var(--ink);color:#fff}
+.b-dark:hover{background:var(--ink-2)}
+.b-ghost{background:#fff;border-color:var(--rule)}
+.b-ghost:hover{border-color:var(--ink)}
+@media (max-width:560px){.cta .btn{flex:1 1 100%}}
+.pic{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.6;background:#dfe2e6}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.pic .badge{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3;box-shadow:0 8px 24px rgba(17,20,24,.18)}
+.badge b{font-family:var(--head);font-size:24px;font-weight:800}
+.stars{color:#f5a400;letter-spacing:1px;white-space:nowrap}
+@media (max-width:880px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero h1{max-width:620px}
+  .pic{order:-1;aspect-ratio:4/3.3}
+  .pic img{object-position:50% 45%}
+}
+@media (max-width:400px){.ticks{grid-template-columns:1fr}}
+
+.facts{padding:0}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);color:#fff;border-radius:var(--r)}
+.fact{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:118px;padding:22px 12px;border-left:1px solid rgba(255,255,255,.1)}
+.fact:first-child{border-left:0}
+.fact b{font-family:var(--head);font-weight:800;font-size:clamp(24px,2.8vw,34px);line-height:1;white-space:nowrap;color:var(--or)}
+.fact > span{font-size:14px;line-height:1.35;color:#aeb5bf;max-width:20ch}
+@media (max-width:760px){
+  .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact{min-height:108px;padding:18px 8px}
+  .fact:nth-child(3){border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .fact b{font-size:24px}
+  .fact > span{font-size:13px}
+}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.card{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:26px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);border-color:#c9ced6;box-shadow:0 12px 28px rgba(17,20,24,.07)}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:var(--or);margin-bottom:16px;transition:background .2s,color .2s}
+.card:hover .ic{background:var(--or);color:#fff}
+.card .ic svg{width:24px;height:24px}
+.card h3{font-size:19px;margin:0 0 8px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+@media (max-width:980px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid3{grid-template-columns:1fr}}
+
+.check{background:var(--ink);color:#fff}
+.check .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.check h2{margin-bottom:16px}
+.check .txt p{color:#aeb5bf;margin:0 0 26px}
+.check .ph{border-radius:20px;overflow:hidden;aspect-ratio:4/3.2;background:#222}
+.check .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{text-align:left;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;font-weight:600}
+.list li i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.list li i svg{width:14px;height:14px;opacity:0;transform:scale(.4);transition:opacity .25s,transform .25s}
+.list li.on i{background:var(--ok);border-color:var(--ok)}
+.list li.on i svg{opacity:1;transform:none}
+.list li span{flex:1}
+.list li small{color:#8d95a1;font-weight:500;font-size:13px}
+@media (max-width:860px){.check .wrap{grid-template-columns:1fr}.check .txt{text-align:center}.check .ph{order:2}}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.st{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:26px 22px;transition:transform .2s,border-color .2s}
+.st:hover{transform:translateY(-3px);border-color:var(--or)}
+.st .n{font-family:var(--head);font-weight:800;font-size:15px;color:var(--or);margin-bottom:12px}
+.st h3{font-size:18px;margin:0 0 8px}
+.st p{margin:0;color:var(--mute);font-size:15.5px}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+.cases{background:#fff;border-block:1px solid var(--rule)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.case{background:var(--bg);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.case:hover{transform:translateY(-3px)}
+.case .im{aspect-ratio:4/3;background:#dfe2e6;overflow:hidden}
+.case .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.case:hover .im img{transform:scale(1.04)}
+.case .bd{padding:20px 22px 22px}
+.case h3{font-size:18px;margin:0 0 6px}
+.case .spec{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.case .spec span{font-size:13px;font-weight:600;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 10px}
+.case p{margin:0;color:var(--mute);font-size:15.5px}
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}.case{display:grid;grid-template-columns:40% 1fr}.case .im{aspect-ratio:auto;min-height:100%}}
+@media (max-width:520px){.case{display:flex}.case .im{aspect-ratio:4/3}}
+
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.rv{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:24px;margin:0;display:flex;flex-direction:column}
+.rv blockquote{margin:12px 0 18px;font-size:16.5px;flex:1}
+.rv figcaption{font-size:14px;color:var(--mute)}
+.rv figcaption b{color:var(--ink);font-weight:700}
+.gl{text-align:center;margin-top:28px}
+@media (max-width:980px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.rgrid{grid-template-columns:1fr}}
+
+.faq-list{margin:36px auto 0;max-width:800px;border-top:1px solid var(--rule)}
+.faq-list details{border-bottom:1px solid var(--rule)}
+.faq-list summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:17.5px;position:relative;transition:color .15s}
+.faq-list summary:hover{color:var(--or)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border-right:2px solid var(--or);border-bottom:2px solid var(--or);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq-list details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.faq-list details p{margin:0 0 20px;color:var(--mute)}
+
+.contact{background:var(--ink);color:#fff;text-align:center}
+.contact .head p{color:#aeb5bf}
+.clist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.cl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px 12px;text-decoration:none;transition:transform .2s,border-color .2s}
+.cl:hover{transform:translateY(-3px);border-color:var(--or)}
+.cl svg{width:26px;height:26px;color:var(--or)}
+.cl b{font-weight:700}
+.cl span{font-size:14px;color:#aeb5bf}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;margin-top:32px;color:#aeb5bf;font-size:15px}
+.meta b{color:#fff;font-weight:700}
+@media (max-width:860px){.clist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+footer{background:#0b0d10;color:#7d848e;font-size:14px;padding:26px 0 110px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (min-width:761px){footer{padding-bottom:26px}}
+
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(17,20,24,.25);transform:translateY(140%);transition:transform .25s}
+.dock.on{transform:none}
+.dock .btn{min-height:48px;padding:0 12px;font-size:15.5px}
+.dock .btn:hover{transform:none}
+@media (max-width:760px){.dock{display:grid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#"><i>W</i>Autoselekcja <small>WaDor</small></a>
+    <nav class="nav">
+      <a href="#uslugi" data-i="n1">Usługi</a>
+      <a href="#sprawdzamy" data-i="n2">Co sprawdzamy</a>
+      <a href="#opinie" data-i="n3">Opinie</a>
+      <a href="#kontakt" data-i="n4">Kontakt</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Język">
+      <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      <button type="button" data-lang="ua" aria-pressed="false">UA</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="tcall" href="tel:+48508228077">508 228 077</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-i="h1"><span class="ln">Kupisz auto</span><span class="ln">bez ryzyka</span></h1>
+      <p class="sub" data-i="hsub">Znajdę i sprawdzę samochód za Ciebie, wynegocjuję cenę i załatwię formalności. Ty odbierasz kluczyki.</p>
+      <ul class="ticks">
+        <li data-i="t1">Podbór pod Twój budżet</li>
+        <li data-i="t2">Sprawdzenie w Polsce i UE</li>
+        <li data-i="t3">Rejestracja bez Twojej obecności</li>
+        <li data-i="t4">Wymiana prawa jazdy na polskie</li>
+      </ul>
+      <div class="cta">
+        <a class="btn b-or" href="https://wa.me/48508228077" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i="bwa">Napisz na WhatsApp</span></a>
+        <a class="btn b-ghost" href="tel:+48508228077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i="bcall">Zadzwoń</span></a>
+      </div>
+    </div>
+    <div class="pic">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RWrKvxHF3ZPjlu45EYzW6MMwdTTQmpIaJalLJCDX_ej91KaVk3iqj2s8EEF-c0K6finG7caLeiwrmRr8e9xW3q-AL8TfNKr8T-DKKXPHIIFB6XSompUr6TQX7cIJSD-Kw6jvLa=w1200-k-no" srcset="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RWrKvxHF3ZPjlu45EYzW6MMwdTTQmpIaJalLJCDX_ej91KaVk3iqj2s8EEF-c0K6finG7caLeiwrmRr8e9xW3q-AL8TfNKr8T-DKKXPHIIFB6XSompUr6TQX7cIJSD-Kw6jvLa=w700-k-no 700w, https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RWrKvxHF3ZPjlu45EYzW6MMwdTTQmpIaJalLJCDX_ej91KaVk3iqj2s8EEF-c0K6finG7caLeiwrmRr8e9xW3q-AL8TfNKr8T-DKKXPHIIFB6XSompUr6TQX7cIJSD-Kw6jvLa=w1200-k-no 1200w" sizes="(max-width:880px) 100vw, 45vw" alt="Wadim przy znalezionym aucie" width="960" height="1280" fetchpriority="high">
+      <div class="badge"><b>5.0</b><div><span class="stars">★★★★★</span><br><span data-i="gb">11 opinii w Google</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Fakty">
+  <div class="wrap">
+    <div class="fact"><b>5.0</b><span data-i="f1">ocena w Google</span></div>
+    <div class="fact"><b data-i="f2b">PL + UE</b><span data-i="f2">sprawdzamy auta</span></div>
+    <div class="fact"><b data-i="f3b">0 dni</b><span data-i="f3">w urzędzie dla Ciebie</span></div>
+    <div class="fact"><b>RU · PL</b><span data-i="f4">mówimy w Twoim języku</span></div>
+  </div>
+</section>
+
+<section id="uslugi">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i="uh">Czym się zajmuję</h2>
+      <p data-i="ul">Od wyboru auta do tablic rejestracyjnych. Możesz zamówić wszystko albo tylko to, czego potrzebujesz.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><h3 data-i="s1h">Podbór auta pod klucz</h3><p data-i="s1p">Ustalamy budżet i wymagania, a ja szukam, sprawdzam i pokazuję tylko warte uwagi opcje.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg></div><h3 data-i="s2h">Sprawdzenie przed zakupem</h3><p data-i="s2p">Znalazłeś auto sam? Jadę i sprawdzam je przed zakupem, w Polsce i w krajach UE.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h3M14 12h3"/></svg></div><h3 data-i="s3h">Rejestracja bez Ciebie</h3><p data-i="s3p">Załatwiam rejestrację auta w urzędzie bez Twojej obecności. Ty dostajesz gotowe tablice.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg></div><h3 data-i="s4h">Wymiana prawa jazdy</h3><p data-i="s4p">Pomagam wymienić zagraniczne prawo jazdy na polskie, bez stania w kolejkach i błędów w papierach.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 4 6 6M4 20l7-7M9 9l6 6M12 6l6 6-3 3-6-6 3-3Z"/></svg></div><h3 data-i="s5h">Zakup na aukcjach</h3><p data-i="s5p">Kupuję auta na aukcjach w Twoim imieniu, gdy chcesz zapłacić mniej niż w komisie.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h13M12 7l5 5-5 5"/><path d="M20 5v14"/></svg></div><h3 data-i="s6h">Pomoc przy sprzedaży</h3><p data-i="s6p">Chcesz sprzedać auto szybko i za dobrą cenę? Pomogę wycenić je i przejść przez formalności.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="check" id="sprawdzamy">
+  <div class="wrap">
+    <div class="txt">
+      <h2 data-i="ch">Co sprawdzam przed zakupem</h2>
+      <p data-i="cp">Zanim zapłacisz, auto przechodzi przez moją listę. Jeśli coś jest nie tak, mówię wprost i szukamy dalej.</p>
+      <ul class="list" id="clist">
+        <li><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7.5 2.5 2.5L11 4.5"/></svg></i><span data-i="k1">Historia i VIN</span><small data-i="k1s">wypadki, przebieg</small></li>
+        <li><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7.5 2.5 2.5L11 4.5"/></svg></i><span data-i="k2">Grubość lakieru</span><small data-i="k2s">naprawy blacharskie</small></li>
+        <li><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7.5 2.5 2.5L11 4.5"/></svg></i><span data-i="k3">Silnik i skrzynia</span><small data-i="k3s">diagnostyka</small></li>
+        <li><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7.5 2.5 2.5L11 4.5"/></svg></i><span data-i="k4">Zawieszenie i opony</span><small data-i="k4s">jazda próbna</small></li>
+        <li><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7.5 2.5 2.5L11 4.5"/></svg></i><span data-i="k5">Dokumenty</span><small data-i="k5s">właściciel, umowa</small></li>
+      </ul>
+    </div>
+    <div class="ph"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TnnCQvpYVFGC_yluWoG_65NVpclCGNtsa8T_0CIzy4O_kPQwXn2LyViimnUIyhmpuLolsXeCX_vGCyFHRxU03IbaWpKcwxarSDCGRX90fX7DKzMftDXm-qgKHo-KLoniIq62Kn=w1200-k-no" alt="Sprawdzanie auta i kluczyki" width="1200" height="900" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="jak">
+  <div class="wrap">
+    <div class="head"><h2 data-i="ph">Jak to wygląda</h2></div>
+    <div class="steps">
+      <div class="st"><div class="n">01</div><h3 data-i="p1h">Rozmowa i budżet</h3><p data-i="p1p">Mówisz, jakiego auta szukasz i ile chcesz wydać. Zadaję konkretne pytania.</p></div>
+      <div class="st"><div class="n">02</div><h3 data-i="p2h">Szukam i sprawdzam</h3><p data-i="p2p">Odrzucam auta z problemami. Pokazuję Ci tylko te, które przeszły kontrolę.</p></div>
+      <div class="st"><div class="n">03</div><h3 data-i="p3h">Oglądamy i negocjuję</h3><p data-i="p3p">Jedziemy razem na oględziny, a ja negocjuję cenę ze sprzedawcą.</p></div>
+      <div class="st"><div class="n">04</div><h3 data-i="p4h">Formalności i kluczyki</h3><p data-i="p4p">Umowa, rejestracja, tablice. Ty odbierasz gotowe auto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cases" id="auta">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i="xh">Auta, które znaleźliśmy</h2>
+      <p data-i="xl">Kilka przykładów z ostatnich zleceń.</p>
+    </div>
+    <div class="cgrid">
+      <article class="case"><div class="im"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q2ZQG1ihCXGTTac8PdD6AXeWdWLCM6VweWnr7Cl0rG9J7hyATlGBCwkh5s1SC4HkHfBbZHr05kJA1At9FPkDILW0omAd0n98xKim5SPNGWFnxJ5TGrv5sYvZ_oHSA7cvYpfR3S=w900-k-no" alt="Odbiór tablic rejestracyjnych" width="900" height="1600" loading="lazy" style="object-position:50% 45%"></div><div class="bd"><h3>Opel Corsa 2022</h3><div class="spec"><span>72 000 km</span><span data-i="x1t">auto miejskie</span></div><p data-i="x1p">Praktycznie nowe auto do miasta. Klientka wróciła do nas już drugi raz.</p></div></article>
+      <article class="case"><div class="im"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SdCcVcAW1LlluIgJ73m-AT_05OsJIyIg1zKgBUdrR1Pww-D9tLsZiC_65rGuYRwNyWQoD9-aMqFeweHyBXNuDeJVeKVunHOrOP9s-1nzsVksN4NNWa2fqa6g1JHx6L331Raskj=w900-k-no" alt="Kluczyki do znalezionego auta" width="900" height="1600" loading="lazy" style="object-position:50% 55%"></div><div class="bd"><h3>Honda Civic 2011</h3><div class="spec"><span>110 000 km</span><span data-i="x2t">pierwsze auto</span></div><p data-i="x2p">Pierwsze auto klientki. Jeździło bez problemów, a potem szybko się sprzedało.</p></div></article>
+      <article class="case"><div class="im"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S4nafRK2-hQ-jEfPk3jF24UmOmCg50yLQXPuHbGE03GZf6NJSD_A8Dmfs6-E4DJ9pY7BgP7qVAK92SD1CG_MFP1XMgDV1kp2jy_1KNQyk3TyFcF4TRDqaeMkUdQxIktgnJdZOg7g=w900-k-no" alt="Auto znalezione dla rodziny" width="720" height="1280" loading="lazy" style="object-position:50% 60%"></div><div class="bd"><h3 data-i="x3h">Auto rodzinne</h3><div class="spec"><span data-i="x3t1">ograniczony budżet</span><span data-i="x3t2">rodzina</span></div><p data-i="x3p">Mimo skromnego budżetu znaleźliśmy świetną opcję dla całej rodziny.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="opinie">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i="rh">Co mówią klienci</h2>
+      <p data-i="rl">11 opinii w Google, wszystkie na 5 gwiazdek.</p>
+    </div>
+    <div class="rgrid">
+      <figure class="rv"><span class="stars">★★★★★</span><blockquote data-i="r1">Już drugi raz Wadim pomógł mi kupić auto w Warszawie. Wszystko tłumaczy, niczego nie wciska i naprawdę zależy mu na wyniku.</blockquote><figcaption><b>Tetiana W.</b> · Google</figcaption></figure>
+      <figure class="rv"><span class="stars">★★★★★</span><blockquote data-i="r2">Od początku jasno i profesjonalnie. Pojechaliśmy razem obejrzeć auto, wynegocjował świetną cenę i załatwił rejestrację i papiery.</blockquote><figcaption><b>Hola</b> · Google</figcaption></figure>
+      <figure class="rv"><span class="stars">★★★★★</span><blockquote data-i="r3">Profesjonalizm na najwyższym poziomie. Człowiek, który naprawdę zna się na rzeczy.</blockquote><figcaption><b>NOCK T.</b> · Google</figcaption></figure>
+      <figure class="rv"><span class="stars">★★★★★</span><blockquote data-i="r4">Szukaliśmy auta dla rodziny. Mimo ograniczonego budżetu znaleźliśmy świetną opcję. Indywidualne podejście i uczciwość.</blockquote><figcaption><b>Artem C.</b> · Google</figcaption></figure>
+      <figure class="rv"><span class="stars">★★★★★</span><blockquote data-i="r5">Szybko znaleźli auto dokładnie według moich wymagań. Wadim to prawdziwy ekspert.</blockquote><figcaption><b>Bassque</b> · Google</figcaption></figure>
+      <figure class="rv"><span class="stars">★★★★★</span><blockquote data-i="r6">Zamówiłam sprawdzenie auta przed zakupem i jestem bardzo zadowolona z jakości pracy.</blockquote><figcaption><b>Veronika V.</b> · Google</figcaption></figure>
+    </div>
+    <p class="gl"><a class="btn b-ghost" href="https://www.google.com/maps/place/?q=place_id:ChIJKQDfcKT7aoQRi8rU9Rymwas" target="_blank" rel="noopener"><span data-i="rall">Wszystkie opinie w Google</span></a></p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2 data-i="qh">Częste pytania</h2></div>
+    <div class="faq-list">
+      <details><summary data-i="q1">Ile kosztuje podbór auta?</summary><p data-i="a1">Cena zależy od usługi i budżetu na auto. Napisz na WhatsApp, a wyślę aktualny cennik.</p></details>
+      <details><summary data-i="q2">Czy mogę zamówić tylko sprawdzenie auta?</summary><p data-i="a2">Tak. Jeśli auto już znalazłeś, sprawdzę je przed zakupem w Polsce lub w UE.</p></details>
+      <details><summary data-i="q3">Czy muszę być obecny przy rejestracji?</summary><p data-i="a3">Nie. Rejestrację mogę załatwić bez Twojej obecności, na podstawie pełnomocnictwa.</p></details>
+      <details><summary data-i="q4">Ile trwa znalezienie auta?</summary><p data-i="a4">Zależy od wymagań i budżetu. Często wystarczy kilka dni do dwóch tygodni.</p></details>
+      <details><summary data-i="q5">W jakim języku rozmawiamy?</summary><p data-i="a5">Po rosyjsku, ukraińsku lub polsku. Jak Ci wygodniej.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i="kh">Szukasz auta? Napisz</h2>
+      <p data-i="kl">Powiedz, jakie auto chcesz i jaki masz budżet. Odpowiem i powiem, od czego zacząć.</p>
+    </div>
+    <div class="clist">
+      <a class="cl" href="tel:+48508228077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>508 228 077</b><span data-i="kc">Telefon</span></a>
+      <a class="cl" href="https://wa.me/48508228077" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><b>WhatsApp</b><span data-i="kw">Najszybciej</span></a>
+      <a class="cl" href="https://t.me/autoselekcja_pl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM8 14.1l10.4-6.6c.5-.3.9-.1.6.2l-8.9 8-.3 3.6Z"/></svg><b>Telegram</b><span>@autoselekcja_pl</span></a>
+      <a class="cl" href="https://instagram.com/autoselekcja_pl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Instagram</b><span>@autoselekcja_pl</span></a>
+    </div>
+    <div class="meta"><span><b data-i="mo">Biuro</b></span><span data-i="ma">ul. Sokołowska 9, Warszawa (w Auchan)</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr"></span> Autoselekcja WaDor</span><span data-i="ft">Podbór i sprawdzenie aut · Warszawa</span></div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn b-dark" href="tel:+48508228077"><span data-i="bcall">Zadzwoń</span></a>
+  <a class="btn b-or" href="https://wa.me/48508228077" data-wa target="_blank" rel="noopener"><span>WhatsApp</span></a>
+</div>
+
+<script>
+const L2 = (a, b) => `<span class="ln">${a}</span><span class="ln">${b}</span>`;
+const T = {
+  pl: {},
+  ru: {
+    n1:"Услуги", n2:"Что проверяем", n3:"Отзывы", n4:"Контакты",
+    h1:L2("Купите авто", "без риска"),
+    hsub:"Найду и проверю машину за вас, договорюсь о цене и сделаю все документы. Вам остаётся забрать ключи.",
+    t1:"Подбор под ваш бюджет", t2:"Проверка в Польше и ЕС", t3:"Регистрация без вашего участия", t4:"Замена прав на польские",
+    bwa:"Написать в WhatsApp", bcall:"Позвонить", gb:"11 отзывов в Google",
+    f1:"оценка в Google", f2b:"PL + ЕС", f2:"проверяем авто", f3b:"0 дней", f3:"в ведомстве для вас", f4:"говорим на вашем языке",
+    uh:"Чем я занимаюсь", ul:"От выбора машины до номеров. Можно заказать всё сразу или только то, что нужно.",
+    s1h:"Подбор авто под ключ", s1p:"Обсуждаем бюджет и пожелания, а я ищу, проверяю и показываю только достойные варианты.",
+    s2h:"Проверка перед покупкой", s2p:"Нашли машину сами? Съезжу и проверю её перед покупкой, в Польше и в странах ЕС.",
+    s3h:"Регистрация без вас", s3p:"Регистрирую машину в ведомстве без вашего присутствия. Вы получаете готовые номера.",
+    s4h:"Замена прав", s4p:"Помогаю обменять иностранные права на польские, без очередей и ошибок в документах.",
+    s5h:"Покупка на аукционах", s5p:"Покупаю машины на аукционах от вашего имени, когда хочется заплатить меньше, чем в салоне.",
+    s6h:"Помощь с продажей", s6p:"Хотите продать машину быстро и по хорошей цене? Помогу оценить её и пройти все формальности.",
+    ch:"Что я проверяю перед покупкой", cp:"Прежде чем вы заплатите, машина проходит мой список. Если что-то не так, говорю прямо, и ищем дальше.",
+    k1:"История и VIN", k1s:"аварии, пробег", k2:"Толщина краски", k2s:"кузовной ремонт", k3:"Двигатель и коробка", k3s:"диагностика", k4:"Подвеска и шины", k4s:"тест-драйв", k5:"Документы", k5s:"владелец, договор",
+    ph:"Как это проходит",
+    p1h:"Разговор и бюджет", p1p:"Рассказываете, какую машину ищете и сколько готовы потратить. Задаю конкретные вопросы.",
+    p2h:"Ищу и проверяю", p2p:"Отсеиваю машины с проблемами. Показываю только те, что прошли проверку.",
+    p3h:"Смотрим и торгуюсь", p3p:"Едем вместе на осмотр, а я договариваюсь о цене с продавцом.",
+    p4h:"Документы и ключи", p4p:"Договор, регистрация, номера. Вы забираете готовую машину.",
+    xh:"Машины, которые мы нашли", xl:"Несколько примеров из последних заказов.",
+    x1t:"для города", x1p:"Практически новая машина для города. Клиентка обратилась к нам уже второй раз.",
+    x2t:"первая машина", x2p:"Первая машина клиентки. Ездила без проблем, а потом быстро продалась.",
+    x3h:"Семейное авто", x3t1:"скромный бюджет", x3t2:"семья", x3p:"Несмотря на небольшой бюджет, нашли отличный вариант для всей семьи.",
+    rh:"Что говорят клиенты", rl:"11 отзывов в Google, все на 5 звёзд.",
+    r1:"Уже второй раз Вадим помог мне купить машину в Варшаве. Всё объясняет, ничего не навязывает и по-настоящему переживает за результат.",
+    r2:"С самого начала всё чётко и профессионально. Вместе съездили посмотреть машину, он выторговал отличную цену и сделал регистрацию и документы.",
+    r3:"Профессионализм на высшем уровне. Человек, который действительно знает своё дело.",
+    r4:"Искали машину для семьи. Несмотря на ограниченный бюджет, нашли отличный вариант. Индивидуальный подход и честность.",
+    r5:"Быстро нашли машину точно под мои требования. Вадим настоящий эксперт.",
+    r6:"Заказывала проверку машины перед покупкой и очень довольна качеством работы.",
+    rall:"Все отзывы в Google",
+    qh:"Частые вопросы",
+    q1:"Сколько стоит подбор авто?", a1:"Цена зависит от услуги и бюджета на машину. Напишите в WhatsApp, пришлю актуальный прайс.",
+    q2:"Можно заказать только проверку?", a2:"Да. Если машину вы уже нашли, проверю её перед покупкой в Польше или в ЕС.",
+    q3:"Нужно ли присутствовать при регистрации?", a3:"Нет. Регистрацию могу сделать без вашего присутствия, по доверенности.",
+    q4:"Сколько времени занимает поиск?", a4:"Зависит от требований и бюджета. Часто хватает от нескольких дней до двух недель.",
+    q5:"На каком языке общаемся?", a5:"На русском, украинском или польском. Как вам удобнее.",
+    kh:"Ищете машину? Напишите", kl:"Расскажите, какую машину хотите и какой у вас бюджет. Отвечу и скажу, с чего начать.",
+    kc:"Телефон", kw:"Быстрее всего", mo:"Офис", ma:"ул. Соколовска 9, Варшава (в Auchan)", ft:"Подбор и проверка авто · Варшава"
+  },
+  ua: {
+    n1:"Послуги", n2:"Що перевіряємо", n3:"Відгуки", n4:"Контакти",
+    h1:L2("Купіть авто", "без ризику"),
+    hsub:"Знайду і перевірю машину за вас, домовлюся про ціну і зроблю всі документи. Вам залишається забрати ключі.",
+    t1:"Підбір під ваш бюджет", t2:"Перевірка в Польщі та ЄС", t3:"Реєстрація без вашої участі", t4:"Заміна прав на польські",
+    bwa:"Написати у WhatsApp", bcall:"Зателефонувати", gb:"11 відгуків у Google",
+    f1:"оцінка в Google", f2b:"PL + ЄС", f2:"перевіряємо авто", f3b:"0 днів", f3:"в установі для вас", f4:"говоримо вашою мовою",
+    uh:"Чим я займаюся", ul:"Від вибору машини до номерів. Можна замовити все одразу або лише те, що потрібно.",
+    s1h:"Підбір авто під ключ", s1p:"Обговорюємо бюджет і побажання, а я шукаю, перевіряю і показую лише гідні варіанти.",
+    s2h:"Перевірка перед покупкою", s2p:"Знайшли машину самі? З'їжджу і перевірю її перед покупкою, у Польщі та в країнах ЄС.",
+    s3h:"Реєстрація без вас", s3p:"Реєструю машину в установі без вашої присутності. Ви отримуєте готові номери.",
+    s4h:"Заміна прав", s4p:"Допомагаю обміняти іноземні права на польські, без черг і помилок у документах.",
+    s5h:"Купівля на аукціонах", s5p:"Купую машини на аукціонах від вашого імені, коли хочеться заплатити менше, ніж у салоні.",
+    s6h:"Допомога з продажем", s6p:"Хочете продати машину швидко і за гарну ціну? Допоможу оцінити її і пройти всі формальності.",
+    ch:"Що я перевіряю перед покупкою", cp:"Перш ніж ви заплатите, машина проходить мій список. Якщо щось не так, кажу прямо, і шукаємо далі.",
+    k1:"Історія і VIN", k1s:"аварії, пробіг", k2:"Товщина фарби", k2s:"кузовний ремонт", k3:"Двигун і коробка", k3s:"діагностика", k4:"Підвіска і шини", k4s:"тест-драйв", k5:"Документи", k5s:"власник, договір",
+    ph:"Як це відбувається",
+    p1h:"Розмова і бюджет", p1p:"Розповідаєте, яку машину шукаєте і скільки готові витратити. Ставлю конкретні питання.",
+    p2h:"Шукаю і перевіряю", p2p:"Відсіюю машини з проблемами. Показую лише ті, що пройшли перевірку.",
+    p3h:"Дивимося і торгуюся", p3p:"Їдемо разом на огляд, а я домовляюся про ціну з продавцем.",
+    p4h:"Документи і ключі", p4p:"Договір, реєстрація, номери. Ви забираєте готову машину.",
+    xh:"Машини, які ми знайшли", xl:"Кілька прикладів з останніх замовлень.",
+    x1t:"для міста", x1p:"Практично нова машина для міста. Клієнтка звернулася до нас уже вдруге.",
+    x2t:"перша машина", x2p:"Перша машина клієнтки. Їздила без проблем, а потім швидко продалася.",
+    x3h:"Сімейне авто", x3t1:"скромний бюджет", x3t2:"сім'я", x3p:"Попри невеликий бюджет, знайшли чудовий варіант для всієї сім'ї.",
+    rh:"Що кажуть клієнти", rl:"11 відгуків у Google, усі на 5 зірок.",
+    r1:"Уже вдруге Вадим допоміг мені купити машину у Варшаві. Все пояснює, нічого не нав'язує і справді вболіває за результат.",
+    r2:"З самого початку все чітко і професійно. Разом з'їздили подивитися машину, він виторгував чудову ціну і зробив реєстрацію та документи.",
+    r3:"Професіоналізм на найвищому рівні. Людина, яка справді знає свою справу.",
+    r4:"Шукали машину для сім'ї. Попри обмежений бюджет, знайшли чудовий варіант. Індивідуальний підхід і чесність.",
+    r5:"Швидко знайшли машину точно під мої вимоги. Вадим справжній експерт.",
+    r6:"Замовляла перевірку машини перед покупкою і дуже задоволена якістю роботи.",
+    rall:"Усі відгуки в Google",
+    qh:"Часті запитання",
+    q1:"Скільки коштує підбір авто?", a1:"Ціна залежить від послуги і бюджету на машину. Напишіть у WhatsApp, надішлю актуальний прайс.",
+    q2:"Можна замовити лише перевірку?", a2:"Так. Якщо машину ви вже знайшли, перевірю її перед покупкою в Польщі або в ЄС.",
+    q3:"Чи потрібно бути присутнім при реєстрації?", a3:"Ні. Реєстрацію можу зробити без вашої присутності, за довіреністю.",
+    q4:"Скільки часу займає пошук?", a4:"Залежить від вимог і бюджету. Часто вистачає від кількох днів до двох тижнів.",
+    q5:"Якою мовою спілкуємося?", a5:"Російською, українською або польською. Як вам зручніше.",
+    kh:"Шукаєте машину? Напишіть", kl:"Розкажіть, яку машину хочете і який у вас бюджет. Відповім і скажу, з чого почати.",
+    kc:"Телефон", kw:"Найшвидше", mo:"Офіс", ma:"вул. Соколовська 9, Варшава (в Auchan)", ft:"Підбір і перевірка авто · Варшава"
+  },
+  en: {
+    n1:"Services", n2:"What I check", n3:"Reviews", n4:"Contact",
+    h1:L2("Buy your car", "with no risk"),
+    hsub:"I find and inspect the car for you, negotiate the price and handle the paperwork. You just pick up the keys.",
+    t1:"Search within your budget", t2:"Inspection in Poland and EU", t3:"Registration without you", t4:"Licence exchange to Polish",
+    bwa:"Message on WhatsApp", bcall:"Call", gb:"11 Google reviews",
+    f1:"Google rating", f2b:"PL + EU", f2:"cars we inspect", f3b:"0 days", f3:"at the office for you", f4:"Russian and Polish",
+    uh:"What I do", ul:"From choosing a car to getting plates. Order the full service or just the part you need.",
+    s1h:"Full car search", s1p:"We agree on budget and needs, then I search, inspect and show you only the cars worth seeing.",
+    s2h:"Pre-purchase inspection", s2p:"Found a car yourself? I'll go and check it before you buy, in Poland or the EU.",
+    s3h:"Registration without you", s3p:"I register the car at the office without you being there. You get the plates.",
+    s4h:"Licence exchange", s4p:"I help swap a foreign driving licence for a Polish one, with no queues or paperwork mistakes.",
+    s5h:"Auction purchases", s5p:"I buy cars at auction on your behalf when you want to pay less than at a dealer.",
+    s6h:"Help selling", s6p:"Want to sell fast at a good price? I'll help value the car and handle the formalities.",
+    ch:"What I check before you buy", cp:"Before you pay, the car goes through my checklist. If something's wrong, I say so and we keep looking.",
+    k1:"History and VIN", k1s:"accidents, mileage", k2:"Paint thickness", k2s:"bodywork repairs", k3:"Engine and gearbox", k3s:"diagnostics", k4:"Suspension and tyres", k4s:"test drive", k5:"Documents", k5s:"owner, contract",
+    ph:"How it works",
+    p1h:"Chat and budget", p1p:"Tell me what car you want and how much you'll spend. I ask specific questions.",
+    p2h:"I search and check", p2p:"I rule out cars with problems and show you only the ones that pass.",
+    p3h:"Viewing and negotiating", p3p:"We go to see the car together and I negotiate the price with the seller.",
+    p4h:"Paperwork and keys", p4p:"Contract, registration, plates. You collect the car ready to drive.",
+    xh:"Cars we found", xl:"A few examples from recent orders.",
+    x1t:"city car", x1p:"An almost new city car. The client came back to us for the second time.",
+    x2t:"first car", x2p:"The client's first car. It ran without problems and later sold quickly.",
+    x3h:"Family car", x3t1:"small budget", x3t2:"family", x3p:"Despite a modest budget we found a great option for the whole family.",
+    rh:"What clients say", rl:"11 Google reviews, all five stars.",
+    r1:"This is the second time Vadim has helped me buy a car in Warsaw. He explains everything, never pushes and really cares about the result.",
+    r2:"Clear and professional from the start. We viewed the car together, he negotiated a great price and handled registration and paperwork.",
+    r3:"Professionalism at the highest level. A man who really knows his craft.",
+    r4:"We were looking for a family car. Despite a limited budget we found a great option. Personal approach and honesty.",
+    r5:"They quickly found a car exactly to my requirements. Vadim is a real expert.",
+    r6:"I ordered a pre-purchase inspection and I'm very happy with the quality of the work.",
+    rall:"All reviews on Google",
+    qh:"Common questions",
+    q1:"How much does a car search cost?", a1:"It depends on the service and your car budget. Message me on WhatsApp for the current price list.",
+    q2:"Can I order just an inspection?", a2:"Yes. If you've already found a car, I'll check it before you buy in Poland or the EU.",
+    q3:"Do I need to be there for registration?", a3:"No. I can register the car without you, with a power of attorney.",
+    q4:"How long does the search take?", a4:"It depends on your needs and budget. Often a few days to two weeks.",
+    q5:"What language do we speak?", a5:"Russian, Ukrainian or Polish, whichever suits you.",
+    kh:"Looking for a car? Message me", kl:"Tell me what car you want and your budget. I'll reply with where to start.",
+    kc:"Phone", kw:"Fastest", mo:"Office", ma:"Sokołowska 9, Warsaw (inside Auchan)", ft:"Car search and inspection · Warsaw"
+  }
+};
+
+const WA = { pl:"Dzień dobry! Szukam auta i chciałbym zapytać o podbór.", ru:"Здравствуйте! Ищу машину, хочу узнать про подбор.", ua:"Добрий день! Шукаю машину, хочу дізнатися про підбір.", en:"Hello! I'm looking for a car and would like to ask about your search service." };
+const S = { lang:"pl" };
+
+document.querySelectorAll("[data-i]").forEach(el => { if (!T.pl[el.dataset.i]) T.pl[el.dataset.i] = el.innerHTML; });
+
+function glue(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    if (n.parentNode.closest("script,style")) continue;
+    const t = n.nodeValue.replace(/(?<=^|[\s(«“])(\p{L}{1,2})[ \t]+(?=\S)/gu, "$1 ");
+    if (t !== n.nodeValue) n.nodeValue = t;
+  }
+}
+
+function fitH1(){
+  const h = document.querySelector(".hero h1"), W = h.clientWidth;
+  h.querySelectorAll(".ln").forEach(s => {
+    s.style.maxWidth = "none";
+    s.style.fontSize = "100px";
+    let f = 100 * W / s.getBoundingClientRect().width;
+    s.style.fontSize = f + "px";
+    f = f * W / s.getBoundingClientRect().width;
+    s.style.fontSize = Math.min(120, Math.floor(f * 0.998 * 10) / 10) + "px";
+    s.style.maxWidth = "";
+  });
+}
+
+function setLang(l){
+  S.lang = l;
+  document.documentElement.lang = l === "ua" ? "uk" : l;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = T[l][el.dataset.i]; el.innerHTML = v !== undefined ? v : T.pl[el.dataset.i]; });
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.querySelectorAll("[data-wa]").forEach(a => a.href = "https://wa.me/48508228077?text=" + encodeURIComponent(WA[l]));
+  glue(document.body);
+  fitH1();
+}
+
+document.querySelectorAll(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
+const bar = document.getElementById("top"), dock = document.getElementById("dock"), heroCta = document.querySelector(".hero .cta"), kont = document.getElementById("kontakt");
+function onScroll(){
+  bar.classList.toggle("on", scrollY > 8);
+  const past = heroCta.getBoundingClientRect().bottom < 0, atContact = kont.getBoundingClientRect().top < innerHeight * .6;
+  dock.classList.toggle("on", past && !atContact);
+}
+addEventListener("scroll", onScroll, { passive: true });
+
+const LOCK = ".hero h1,h2,h3,p,blockquote,summary,.ticks,.fact > span,.fact b,.cl,.head,.card,.st,.rv,.case .bd,.list,.meta,footer .wrap";
+function lock(){
+  const cur = S.lang, els = [...document.querySelectorAll(LOCK)], mx = new Map();
+  els.forEach(e => e.style.minHeight = "");
+  for (const l of ["pl", "ru", "ua", "en"]) {
+    setLang(l);
+    els.forEach(e => { const h = e.getBoundingClientRect().height; if (h > (mx.get(e) || 0)) mx.set(e, h); });
+  }
+  setLang(cur);
+  els.forEach(e => { const h = mx.get(e); if (h) e.style.minHeight = Math.ceil(h) + "px"; });
+}
+
+const items = [...document.querySelectorAll("#clist li")];
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    items.forEach((li, i) => setTimeout(() => li.classList.add("on"), 250 + i * 280));
+  }), { threshold: .4 });
+  io.observe(document.getElementById("clist"));
+} else items.forEach(li => li.classList.add("on"));
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+setLang("pl");
+lock();
+if (document.fonts) document.fonts.ready.then(lock);
+let lockT, lastW = innerWidth;
+addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(lockT); lockT = setTimeout(lock, 150); });
+onScroll();
+</script>
+</body>
+</html>
